@@ -1,0 +1,12 @@
+{
+  "environment": "Docker Compose",
+  "target_requests_per_second": 10,
+  "duration_s": 30,
+  "attempts": 300,
+  "p50_ms": 48.96,
+  "p95_ms": 237.83,
+  "successful_p95_ms": 237.83,
+  "errors": 0,
+  "timeouts": 0,
+  "retries": 0
+}

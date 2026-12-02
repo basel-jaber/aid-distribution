@@ -1,0 +1,14 @@
+[
+  {
+    "name": "aid-db",
+    "listen": "0.0.0.0:15432",
+    "upstream": "postgres:5432",
+    "enabled": true
+  },
+  {
+    "name": "aid-reply",
+    "listen": "0.0.0.0:15880",
+    "upstream": "nginx:80",
+    "enabled": true
+  }
+]

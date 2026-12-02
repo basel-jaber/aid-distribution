@@ -1,0 +1,15 @@
+*
+!requirements.txt
+!common/
+!common/*.py
+!registry/
+!registry/*.py
+!distribution/
+!distribution/*.py
+!report/
+!report/*.py
+!scripts/
+!scripts/seed.py
+!db/
+!db/migrations/
+!db/migrations/*.sql

@@ -1,0 +1,27 @@
+{
+  "environment": "Docker Compose",
+  "fault": "Toxiproxy cutoff after committed PostgreSQL receipt",
+  "trials": [
+    {
+      "first_status": 201,
+      "retry_status": 200,
+      "central_handouts": 1,
+      "lost_reply_ms": 481.1,
+      "replay_ms": 81.69
+    },
+    {
+      "first_status": 201,
+      "retry_status": 200,
+      "central_handouts": 1,
+      "lost_reply_ms": 333.52,
+      "replay_ms": 14.1
+    },
+    {
+      "first_status": 201,
+      "retry_status": 200,
+      "central_handouts": 1,
+      "lost_reply_ms": 360.26,
+      "replay_ms": 15.28
+    }
+  ]
+}

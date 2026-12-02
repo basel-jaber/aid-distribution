@@ -1,0 +1,15 @@
+{
+  "environment": "Docker Compose, Locust FastHttpUser",
+  "users": 50,
+  "duration_s": 120,
+  "seeded_families": 200000,
+  "E1": {
+    "attempts": 14154,
+    "p50_ms": 383.0,
+    "p95_ms": 903.46,
+    "successful_p95_ms": 903.46,
+    "errors": 4,
+    "timeouts": 0,
+    "retries": 4
+  }
+}

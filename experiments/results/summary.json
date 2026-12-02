@@ -1,0 +1,50 @@
+{
+  "environment": "Windows native processes, PostgreSQL 17, nginx 1.28.3, Toxiproxy 2.12.0",
+  "users": 50,
+  "duration_s": 120,
+  "fault_duration_s": 25,
+  "seeded_families": 200000,
+  "stock_warning": "Synthetic benchmark run generates real demo database handouts.",
+  "E1": {
+    "attempts": 19966,
+    "p50_ms": 235.01,
+    "p95_ms": 632.53,
+    "successful_p95_ms": 633.09,
+    "errors": 39,
+    "timeouts": 0,
+    "retries": 39
+  },
+  "E2": {
+    "attempts": 758,
+    "p50_ms": 1592.24,
+    "p95_ms": 2087.59,
+    "successful_p95_ms": null,
+    "errors": 758,
+    "timeouts": 233,
+    "retries": 379
+  },
+  "E3": {
+    "attempts": 2222,
+    "p50_ms": 229.77,
+    "p95_ms": 452.06,
+    "successful_p95_ms": 323.58,
+    "errors": 31,
+    "timeouts": 31,
+    "retries": 31,
+    "first_success_after_stop_ms": 15.74
+  },
+  "E4": {
+    "first_status": 201,
+    "retry_status": 200,
+    "central_handouts": 1,
+    "lost_reply_ms": 34.72,
+    "replay_ms": 3.33
+  },
+  "E5": {
+    "point_a": "synced",
+    "point_b": "conflict",
+    "central_handouts": 1,
+    "sync_a_ms": 15.37,
+    "sync_b_ms": 14.57
+  }
+}

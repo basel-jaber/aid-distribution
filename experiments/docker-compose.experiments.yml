@@ -1,0 +1,22 @@
+services:
+  toxiproxy:
+    command: ["-host", "0.0.0.0", "-config", "/etc/toxiproxy/proxies.json"]
+    ports:
+      - "127.0.0.1:8474:8474"
+      - "127.0.0.1:8475:15880"
+    volumes:
+      - ./experiments/proxies.json:/etc/toxiproxy/proxies.json:ro
+
+  distribution-a:
+    environment:
+      DATABASE_URL: postgresql://aid:aid-local@toxiproxy:15432/aid
+    depends_on:
+      toxiproxy:
+        condition: service_started
+
+  distribution-b:
+    environment:
+      DATABASE_URL: postgresql://aid:aid-local@toxiproxy:15432/aid
+    depends_on:
+      toxiproxy:
+        condition: service_started

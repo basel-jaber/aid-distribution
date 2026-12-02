@@ -1,0 +1,148 @@
+name: basel-aid
+
+x-postgres-client: &postgres-client
+  DATABASE_URL: postgresql://aid:aid-local@postgres:5432/aid
+
+x-api: &api
+  depends_on:
+    bootstrap:
+      condition: service_completed_successfully
+  healthcheck:
+    test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=3).close()"]
+    interval: 5s
+    timeout: 4s
+    retries: 10
+    start_period: 5s
+
+x-distribution-build: &distribution-build
+  context: .
+  dockerfile: distribution/Dockerfile
+
+x-report-build: &report-build
+  context: .
+  dockerfile: report/Dockerfile
+
+x-worker: &worker
+  restart: unless-stopped
+  depends_on:
+    bootstrap:
+      condition: service_completed_successfully
+  environment:
+    <<: *postgres-client
+    AMQP_URL: amqp://aid:aid-local@rabbitmq:5672/%2F
+
+x-distribution: &distribution
+  <<: *api
+  image: basel-aid-distribution:local
+  build: *distribution-build
+  environment:
+    <<: *postgres-client
+    UVICORN_ROOT_PATH: /distribution
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: aid
+      POSTGRES_USER: aid
+      POSTGRES_PASSWORD: aid-local
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  bootstrap:
+    image: basel-aid-distribution:local
+    build: *distribution-build
+    command: ["python", "-m", "scripts.seed"]
+    environment: *postgres-client
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  registry:
+    <<: *api
+    dns_opt: ["timeout:1", "attempts:1"]
+    build:
+      context: .
+      dockerfile: registry/Dockerfile
+    environment:
+      <<: *postgres-client
+      UVICORN_ROOT_PATH: /registry
+      REDIS_URL: redis://redis:6379/0
+
+  distribution-a: *distribution
+  distribution-b: *distribution
+
+  report:
+    <<: *api
+    image: basel-aid-report:local
+    build: *report-build
+    environment:
+      <<: *postgres-client
+      UVICORN_ROOT_PATH: /report
+
+  outbox-relay:
+    <<: *worker
+    image: basel-aid-distribution:local
+    build: *distribution-build
+    command: ["python", "-m", "distribution.relay"]
+
+  report-worker:
+    <<: *worker
+    image: basel-aid-report:local
+    build: *report-build
+    command: ["python", "-m", "report.consumer"]
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  rabbitmq:
+    image: rabbitmq:4-alpine
+    hostname: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: aid
+      RABBITMQ_DEFAULT_PASS: aid-local
+    volumes:
+      - rabbit-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  toxiproxy:
+    image: ghcr.io/shopify/toxiproxy:2.12.0
+
+  nginx:
+    image: nginx:1.28-alpine
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      registry:
+        condition: service_healthy
+      distribution-a:
+        condition: service_healthy
+      distribution-b:
+        condition: service_healthy
+      report:
+        condition: service_healthy
+
+volumes:
+  pg-data:
+  redis-data:
+  rabbit-data:

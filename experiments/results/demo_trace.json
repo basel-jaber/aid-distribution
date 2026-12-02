@@ -1,0 +1,305 @@
+[
+  {
+    "point": "A",
+    "arguments": [
+      "refresh"
+    ],
+    "result": {
+      "families_cached": 2,
+      "round_id": "R001"
+    },
+    "stderr": ""
+  },
+  {
+    "point": "B",
+    "arguments": [
+      "refresh"
+    ],
+    "result": {
+      "families_cached": 2,
+      "round_id": "R001"
+    },
+    "stderr": ""
+  },
+  {
+    "point": "B",
+    "arguments": [
+      "fetch-family",
+      "F001"
+    ],
+    "result": {
+      "id": "F001",
+      "point_id": "A",
+      "household_size": 4
+    },
+    "stderr": ""
+  },
+  {
+    "point": "A",
+    "arguments": [
+      "record",
+      "F002",
+      "--item",
+      "FOOD=1"
+    ],
+    "result": {
+      "key": "bd5440dc-63e4-4ab1-890f-56080e7b0385",
+      "handout": {
+        "family_id": "F002",
+        "point_id": "A",
+        "round_id": "R001",
+        "items": [
+          {
+            "code": "FOOD",
+            "quantity": 1
+          }
+        ],
+        "ts": "2026-11-24T14:34:21.568963Z",
+        "local_seq": 1
+      },
+      "status": "synced",
+      "handout_id": "b5c9cf75-356a-4cde-be30-575e3a065170",
+      "reason": null
+    },
+    "stderr": ""
+  },
+  {
+    "point": "A",
+    "arguments": [
+      "record",
+      "F001",
+      "--item",
+      "FOOD=1"
+    ],
+    "result": {
+      "key": "b0146a37-c416-45c0-acd1-b2aec606ee9e",
+      "handout": {
+        "family_id": "F001",
+        "point_id": "A",
+        "round_id": "R001",
+        "items": [
+          {
+            "code": "FOOD",
+            "quantity": 1
+          }
+        ],
+        "ts": "2026-11-24T14:34:22.178684Z",
+        "local_seq": 2
+      },
+      "status": "pending",
+      "handout_id": null,
+      "reason": null
+    },
+    "stderr": "Saved locally. Unable to reach central service."
+  },
+  {
+    "point": "B",
+    "arguments": [
+      "record",
+      "F001",
+      "--item",
+      "FOOD=1",
+      "--offline"
+    ],
+    "result": {
+      "key": "6d477dd7-aaf9-4ca8-9e59-faf6eaca6089",
+      "handout": {
+        "family_id": "F001",
+        "point_id": "B",
+        "round_id": "R001",
+        "items": [
+          {
+            "code": "FOOD",
+            "quantity": 1
+          }
+        ],
+        "ts": "2026-11-24T14:34:29.277134Z",
+        "local_seq": 1
+      },
+      "status": "pending",
+      "handout_id": null,
+      "reason": null
+    },
+    "stderr": ""
+  },
+  {
+    "point": "A",
+    "arguments": [
+      "pending"
+    ],
+    "result": [
+      {
+        "key": "b0146a37-c416-45c0-acd1-b2aec606ee9e",
+        "handout": {
+          "family_id": "F001",
+          "point_id": "A",
+          "round_id": "R001",
+          "items": [
+            {
+              "code": "FOOD",
+              "quantity": 1
+            }
+          ],
+          "ts": "2026-11-24T14:34:22.178684Z",
+          "local_seq": 2
+        },
+        "status": "pending",
+        "handout_id": null,
+        "reason": null
+      }
+    ],
+    "stderr": ""
+  },
+  {
+    "point": "B",
+    "arguments": [
+      "pending"
+    ],
+    "result": [
+      {
+        "key": "6d477dd7-aaf9-4ca8-9e59-faf6eaca6089",
+        "handout": {
+          "family_id": "F001",
+          "point_id": "B",
+          "round_id": "R001",
+          "items": [
+            {
+              "code": "FOOD",
+              "quantity": 1
+            }
+          ],
+          "ts": "2026-11-24T14:34:29.277134Z",
+          "local_seq": 1
+        },
+        "status": "pending",
+        "handout_id": null,
+        "reason": null
+      }
+    ],
+    "stderr": ""
+  },
+  {
+    "point": "B",
+    "arguments": [
+      "find",
+      "F001"
+    ],
+    "result": {
+      "id": "F001",
+      "point_id": "A",
+      "household_size": 4
+    },
+    "stderr": ""
+  },
+  {
+    "point": "A",
+    "arguments": [
+      "sync"
+    ],
+    "result": {
+      "processed": 1
+    },
+    "stderr": ""
+  },
+  {
+    "point": "B",
+    "arguments": [
+      "sync"
+    ],
+    "result": {
+      "processed": 1
+    },
+    "stderr": ""
+  },
+  {
+    "point": "A",
+    "arguments": [
+      "status"
+    ],
+    "result": [
+      {
+        "key": "bd5440dc-63e4-4ab1-890f-56080e7b0385",
+        "handout": {
+          "family_id": "F002",
+          "point_id": "A",
+          "round_id": "R001",
+          "items": [
+            {
+              "code": "FOOD",
+              "quantity": 1
+            }
+          ],
+          "ts": "2026-11-24T14:34:21.568963Z",
+          "local_seq": 1
+        },
+        "status": "synced",
+        "handout_id": "b5c9cf75-356a-4cde-be30-575e3a065170",
+        "reason": null
+      },
+      {
+        "key": "b0146a37-c416-45c0-acd1-b2aec606ee9e",
+        "handout": {
+          "family_id": "F001",
+          "point_id": "A",
+          "round_id": "R001",
+          "items": [
+            {
+              "code": "FOOD",
+              "quantity": 1
+            }
+          ],
+          "ts": "2026-11-24T14:34:22.178684Z",
+          "local_seq": 2
+        },
+        "status": "synced",
+        "handout_id": "e0043d17-7843-4a87-a8a3-de9391a64648",
+        "reason": null
+      }
+    ],
+    "stderr": ""
+  },
+  {
+    "point": "B",
+    "arguments": [
+      "status"
+    ],
+    "result": [
+      {
+        "key": "6d477dd7-aaf9-4ca8-9e59-faf6eaca6089",
+        "handout": {
+          "family_id": "F001",
+          "point_id": "B",
+          "round_id": "R001",
+          "items": [
+            {
+              "code": "FOOD",
+              "quantity": 1
+            }
+          ],
+          "ts": "2026-11-24T14:34:29.277134Z",
+          "local_seq": 1
+        },
+        "status": "conflict",
+        "handout_id": "e0043d17-7843-4a87-a8a3-de9391a64648",
+        "reason": "already_received"
+      }
+    ],
+    "stderr": ""
+  },
+  {
+    "point": "A",
+    "arguments": [
+      "pending"
+    ],
+    "result": [],
+    "stderr": ""
+  },
+  {
+    "point": "B",
+    "arguments": [
+      "pending"
+    ],
+    "result": [],
+    "stderr": ""
+  }
+]

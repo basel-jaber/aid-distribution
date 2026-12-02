@@ -1,0 +1,50 @@
+{
+  "environment": "Docker Compose",
+  "users": 50,
+  "duration_s": 120,
+  "fault_duration_s": 25,
+  "seeded_families": 200000,
+  "stock_warning": "Synthetic benchmark run generates real demo database handouts.",
+  "E1": {
+    "attempts": 5492,
+    "p50_ms": 1052.97,
+    "p95_ms": 1721.15,
+    "successful_p95_ms": 1721.15,
+    "errors": 0,
+    "timeouts": 0,
+    "retries": 0
+  },
+  "E2": {
+    "attempts": 644,
+    "p50_ms": 2011.48,
+    "p95_ms": 2696.54,
+    "successful_p95_ms": null,
+    "errors": 644,
+    "timeouts": 251,
+    "retries": 322
+  },
+  "E3": {
+    "attempts": 608,
+    "p50_ms": 1064.46,
+    "p95_ms": 1849.87,
+    "successful_p95_ms": 1854.09,
+    "errors": 107,
+    "timeouts": 0,
+    "retries": 55,
+    "first_success_after_stop_ms": 279.57
+  },
+  "E4": {
+    "first_status": 201,
+    "retry_status": 200,
+    "central_handouts": 1,
+    "lost_reply_ms": 139.89,
+    "replay_ms": 38.11
+  },
+  "E5": {
+    "point_a": "synced",
+    "point_b": "conflict",
+    "central_handouts": 1,
+    "sync_a_ms": 218.59,
+    "sync_b_ms": 136.58
+  }
+}
